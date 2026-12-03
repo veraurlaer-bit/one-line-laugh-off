@@ -11,6 +11,9 @@ def main():
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(LINE)
+    with open(path, "r", encoding="utf-8") as handle:
+        if handle.read() != LINE:
+            raise ValueError("entry did not round-trip")
 
 
 if __name__ == "__main__":
